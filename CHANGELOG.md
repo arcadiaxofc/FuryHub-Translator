@@ -1,5 +1,10 @@
 # Changelogs
 
+### 10.5
+
+1. Atualização da estrutura de nomes de diretórios e arquivos.
+2. Inclusão de novas versões do código e correções da distribuição FuryHub-Translator.
+
 ### 2023-11-11
 
 1. Added new OCR model `48px`

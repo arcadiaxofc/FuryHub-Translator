@@ -1,5 +1,7 @@
 # FuryHub-Translator
 
+**Versão:** 10.5
+
 Ferramenta criada por [arcadiaxofc](https://github.com/arcadiaxofc) para traduzir imagens de mangá, com processamento em lote, interface gráfica MangaStudio e servidor de API.
 
 **Projeto e manutenção:** [arcadiaxofc](https://github.com/arcadiaxofc).
