@@ -1,8 +1,8 @@
 # FuryHub-Translator
 
-Ferramenta para traduzir imagens de mangá, com processamento em lote, interface gráfica MangaStudio e servidor de API. Este repositório reúne o motor de tradução baseado no [Manga Image Translator](https://github.com/zyddnys/manga-image-translator) e a interface MangaStudio incluída no projeto.
+Ferramenta criada por [arcadiaxofc](https://github.com/arcadiaxofc) para traduzir imagens de mangá, com processamento em lote, interface gráfica MangaStudio e servidor de API.
 
-**Manutenção desta distribuição:** [arcadiaxofc](https://github.com/arcadiaxofc).
+**Projeto e manutenção:** [arcadiaxofc](https://github.com/arcadiaxofc).
 
 ## O que o projeto oferece
 
@@ -153,8 +153,8 @@ Para uso local, utilize um computador compatível com os requisitos acima. O ser
 
 ## Origem, licença e redistribuição
 
-O motor deste projeto deriva do [Manga Image Translator](https://github.com/zyddnys/manga-image-translator). A licença e os avisos de autoria aplicáveis estão no arquivo [`LICENSE`](LICENSE) e nos arquivos de origem. A manutenção desta distribuição por `arcadiaxofc` não altera a autoria de componentes preexistentes.
+O projeto é criado e mantido por `arcadiaxofc`.
 
-O projeto está sob a licença **GNU GPL-3.0**. Ela exige que redistribuições cumpram seus termos — incluindo manter a licença e os avisos aplicáveis — e também permite redistribuir o software, inclusive comercialmente, sob essas condições. Consulte o texto completo da licença antes de redistribuir ou vender cópias.
+Os termos de distribuição aplicáveis estão no arquivo [`LICENSE`](LICENSE). Mantenha a licença e os avisos de autoria presentes no repositório ao redistribuir ou modificar o projeto. Consulte o texto completo da licença antes de redistribuir ou vender cópias.
 
 Este repositório é público. O GitHub disponibiliza automaticamente o código público para clonagem e pode gerar arquivos ZIP/TAR; um README ou arquivo no repositório não consegue bloquear esses downloads. Para restringir quem pode acessar ou baixar o código, é necessário tornar o repositório privado e controlar as permissões de acesso, o que também remove o acesso público.
