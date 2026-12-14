@@ -1,94 +1,160 @@
-# Painel de Mangás
+# FuryHub-Translator
 
-Projeto independente para traduzir capítulos de mangá de um jeito simples: você coloca pastas de imagens ou arquivos `.zip` numa pasta, marca os capítulos, escolhe o tradutor e lê o resultado no próprio navegador, no PC ou no celular.
+Ferramenta para traduzir imagens de mangá, com processamento em lote, interface gráfica MangaStudio e servidor de API. Este repositório reúne o motor de tradução baseado no [Manga Image Translator](https://github.com/zyddnys/manga-image-translator) e a interface MangaStudio incluída no projeto.
 
-Ele foi inspirado em outros projetos de código aberto e depois melhorado e adaptado para vários aparelhos, com painel próprio, instaladores, leitor integrado e uma versão leve para celular.
+**Manutenção desta distribuição:** [arcadiaxofc](https://github.com/arcadiaxofc).
 
-## Versões
+## O que o projeto oferece
 
-| Versão | Para quê | Peso |
-|---|---|---|
-| **PC (Windows e Linux)** | Traduz os capítulos no próprio computador, com ou sem placa de vídeo. Também roda no macOS e no WSL. | Completa (instala o motor de tradução) |
-| **Termux (Android)** | Versão leve para celular: abre o painel, lista, lê e baixa capítulos. A tradução é feita pelo PC ou pelo Colab, e o celular só serve de tela. | Leve (só Python, sem baixar o motor) |
-| **Google Colab** | Traduz na nuvem e gera um link para abrir no celular. | Nada instalado |
-
-## Recursos
-
-- Traduz com **Groq**, **Gemini** ou **DeepL**, para português (Brasil), inglês ou espanhol.
-- Fila de capítulos, barra de andamento e log em tempo real.
-- Leitor integrado e download de cada capítulo em `.zip`.
-- Detecta sozinho a placa de vídeo (NVIDIA, AMD, Intel ou Apple); sem ela, usa o processador.
-- Ajuste que evita textos gigantes e sem sentido dentro dos balões (`gpt_config_mangas.yaml` e `ajustes_tamanho_traducao.py`).
-- Versão para Google Colab (`painel_mangas_colab.ipynb`) com link para abrir no celular.
-- Janela opcional para PC, o Manga Translation Studio (`MangaStudioMain.py`).
+- Detecção de texto, OCR, tradução, remoção de texto e renderização de imagens.
+- Processamento local de imagens individuais ou pastas.
+- Interface gráfica MangaStudio para organizar tarefas e configurações.
+- Servidor HTTP com endpoints de tradução e documentação OpenAPI.
+- Vários tradutores e configurações de modelos; as opções disponíveis podem ser consultadas com `config-help`.
+- Dicionários de pré e pós-tradução, configurações de tradução e opções de GPU.
 
 ## Requisitos
 
-- Python 3.12 ou mais novo.
-- Git e um compilador C++ (para instalar o `pydensecrf`).
-- Uma chave de pelo menos um tradutor: [Groq](https://console.groq.com/), [Gemini](https://aistudio.google.com/) ou [DeepL](https://www.deepl.com/pro-api).
-- Placa de vídeo é opcional.
+- Python 3.12 ou superior.
+- Git.
+- Compilador C/C++ para dependências que precisam ser compiladas, incluindo `pydensecrf`.
+- Espaço em disco e memória suficientes para as dependências e modelos de IA.
+- GPU compatível é opcional. O uso de CUDA, ROCm ou aceleração Apple depende da instalação compatível do PyTorch e do sistema.
 
-## Instalação e uso
+## Instalação
 
-| Sistema | Instalar (uma vez) | Abrir o painel |
-|---|---|---|
-| Windows | `instalar.bat` | `INICIAR_PAINEL.bat` |
-| Linux / WSL | `bash instalar.sh` | `bash iniciar_painel.sh` |
-| macOS | `bash instalar.sh` | `INICIAR_PAINEL.command` ou `bash iniciar_painel.sh` |
-| Termux (Android) | `bash instalar_termux.sh` | `bash iniciar_painel.sh` |
+Clone o repositório e crie um ambiente virtual:
 
-1. Baixe o projeto.
-2. Rode o instalador do seu sistema. Ele cria o ambiente `venv`, instala as dependências e cria o arquivo `.env`.
-3. Abra o `.env` e preencha a chave do tradutor que for usar.
-4. Abra o painel; o navegador abre sozinho.
-5. Coloque os capítulos em **Downloads/Mangas** (pastas com imagens ou `.zip`), marque, escolha as opções e clique em **Traduzir selecionados**.
-6. Os resultados ficam em **Downloads/Mangas_Traduzidos**.
+```bash
+git clone https://github.com/arcadiaxofc/FuryHub-Translator.git
+cd FuryHub-Translator
+python -m venv .venv
+```
 
-Para conferir o que foi detectado (sistema, pastas, chaves e placa de vídeo): `python painel_mangas.py --diagnostico`.
+Ative o ambiente:
 
-## Usar no celular
+**Linux/macOS**
 
-1. **Celular como tela, PC traduzindo (recomendado).** No PC, abra o painel com `--rede` (`INICIAR_PAINEL.bat --rede` ou `bash iniciar_painel.sh --rede`). O terminal mostra um endereço como `http://192.168.0.10:8765`; abra-o no navegador do celular, na mesma rede Wi-Fi.
-2. **Google Colab.** Abra `painel_mangas_colab.ipynb` no Colab, rode as células e use o link gerado.
-3. **Versão leve no Termux.** Instale com `bash instalar_termux.sh` e abra com `bash iniciar_painel.sh`. Ela não baixa o motor de tradução: lista, lê e baixa capítulos já traduzidos. Para traduzir, use as opções 1 ou 2; o painel avisa na tela quando o aparelho não tem o motor.
+```bash
+source .venv/bin/activate
+```
 
-> **Atenção:** com `--rede`, qualquer aparelho da rede que abrir o endereço consegue usar o painel e as suas chaves de API. Use só em rede de confiança.
+**Windows (PowerShell)**
 
-## Configuração (arquivo `.env`)
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-O `.env.example` lista tudo. Resumo:
+Atualize o instalador de pacotes e instale as dependências:
 
-| Variável | Para que serve |
-|---|---|
-| `GROQ_API_KEY`, `GEMINI_API_KEY`, `DEEPL_AUTH_KEY` | Chaves dos tradutores |
-| `MANGAS_DOWNLOADS` | Pasta base no lugar de Downloads |
-| `MANGAS_ENTRADA`, `MANGAS_SAIDA` | Pastas de entrada e saída separadas |
-| `PAINEL_PORTA` | Porta do painel (padrão 8765; se ocupada, usa a próxima) |
-| `PAINEL_REDE=1` | Mesmo que `--rede` |
-| `PAINEL_GPU=1` ou `0` | Força a placa de vídeo ligada ou desligada |
-| `PAINEL_NAVEGADOR=0` | Não abre o navegador sozinho |
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-**Nunca publique o seu `.env`.** Ele já está no `.gitignore`.
+Para a interface gráfica MangaStudio, instale também o PySide6:
 
-## Placa de vídeo
+```bash
+python -m pip install PySide6
+```
 
-- **NVIDIA no Windows:** o PyTorch padrão usa só o processador. Pegue o endereço do índice da sua versão de CUDA em <https://pytorch.org/get-started/locally/> e rode:
-  ```
-  set TORCH_INDEX_URL=ENDERECO
-  instalar.bat
-  ```
-- **Linux:** o `instalar.sh` detecta NVIDIA e AMD (ROCm). Para forçar: `PAINEL_HARDWARE=cuda|rocm|xpu|cpu bash instalar.sh`.
-- **macOS (Apple Silicon):** usa o Metal automaticamente.
+> A instalação das dependências de IA pode demorar e variar conforme sistema operacional, versão do Python e hardware. Se a instalação do `pydensecrf` falhar, confira se há um compilador C/C++ instalado. Para GPU, instale uma versão do PyTorch compatível com o seu hardware seguindo as instruções oficiais do PyTorch.
 
-## Problemas comuns
+## Tradução pelo terminal
 
-- **"Falta GROQ_API_KEY no arquivo .env":** preencha a chave no `.env` e reinicie o painel.
-- **"Este aparelho não tem o motor de tradução":** o PyTorch não está instalado nesse aparelho. Rode o instalador ou use o painel de um PC/Colab pelo navegador do celular.
-- **Termux sem acesso a Downloads:** rode `termux-setup-storage`, aceite a permissão e inicie o painel de novo.
-- **Permissão negada ao rodar `.sh`:** rode com `bash nome_do_script.sh`.
-- **Studio:** o Manga Translation Studio é só para PC; no Linux/macOS use `bash iniciar_studio.sh`.
+Ative o ambiente virtual antes de executar os comandos. Para traduzir uma pasta de imagens:
 
-## Licença
+```bash
+python -m manga_translator local -i ./Manga -o ./Manga-traduzido
+```
 
-Distribuído sob a licença **GPL-3.0** (arquivo `LICENSE`). Ao usar, modificar ou compartilhar o projeto, mantenha o `LICENSE` e os avisos de autoria que já estão nos arquivos de código.
+Também é possível fornecer uma ou mais imagens:
+
+```bash
+python -m manga_translator local -i ./pagina-01.png ./pagina-02.png -o ./resultado
+```
+
+Use `--use-gpu` quando o PyTorch instalado oferecer aceleração compatível:
+
+```bash
+python -m manga_translator --use-gpu local -i ./Manga -o ./Manga-traduzido
+```
+
+Para ver as opções do modo local e dos demais comandos:
+
+```bash
+python -m manga_translator --help
+python -m manga_translator local --help
+```
+
+Para consultar o esquema completo das configurações:
+
+```bash
+python -m manga_translator config-help
+```
+
+As configurações também podem ser fornecidas por arquivo com `--config-file`. Consulte `examples/` e o esquema `config-help` para os nomes e valores suportados pela versão instalada.
+
+## Interface gráfica MangaStudio
+
+Com o ambiente virtual ativado e o PySide6 instalado, inicie a interface na raiz do repositório:
+
+```bash
+python MangaStudioMain.py
+```
+
+O MangaStudio permite organizar tarefas, configurar parâmetros de tradução e acompanhar o processamento. No Windows, `MangaStudioMainRun.bat` oferece modos normal e de depuração; ele espera encontrar o ambiente virtual no diretório `venv`.
+
+## Servidor de API
+
+Inicie o servidor local com:
+
+```bash
+python server/main.py --host 127.0.0.1 --port 8000
+```
+
+O servidor inicia um processo tradutor junto com a API. A documentação interativa fica em <http://127.0.0.1:8000/docs>. Para opções de GPU, dicionários e outras configurações do servidor:
+
+```bash
+python server/main.py --help
+```
+
+Por padrão, o servidor escuta apenas no próprio computador. Não o exponha à rede pública: os endpoints de tradução não devem ser considerados protegidos por autenticação. Se alterar o endereço de escuta para permitir acesso por outros dispositivos, faça isso somente em uma rede confiável e configure controles de acesso apropriados.
+
+## Tradutores e chaves de API
+
+Alguns tradutores exigem credenciais; outros podem usar serviços locais ou não exigir chave. As credenciais são lidas de variáveis de ambiente e de um arquivo `.env` na raiz. Há um modelo em `examples/Example.env`; copie-o para `.env` e preencha somente os serviços que pretende usar.
+
+Exemplos de variáveis:
+
+```dotenv
+GROQ_API_KEY=
+GEMINI_API_KEY=
+DEEPL_AUTH_KEY=
+OPENAI_API_KEY=
+```
+
+Não compartilhe nem publique o `.env`. Ele está incluído no `.gitignore`. Consulte `examples/Example.env` e `manga_translator/translators/keys.py` para a lista de variáveis reconhecidas.
+
+## Termux e dispositivos móveis
+
+**Termux não é uma plataforma de execução documentada ou testada por este repositório.** Não há instalador `instalar_termux.sh`, painel móvel `painel_mangas.py` ou modo leve para Android. O motor depende de bibliotecas de processamento de imagem e aprendizado de máquina que podem não estar disponíveis ou funcionar corretamente no Termux. A interface MangaStudio também é uma aplicação desktop baseada em PySide6.
+
+Para uso local, utilize um computador compatível com os requisitos acima. O servidor de API pode ser acessado por um cliente configurado para ele, mas a exposição do serviço a outros dispositivos exige configuração de rede e controles de acesso; não habilite acesso externo em uma rede não confiável.
+
+## Estrutura do repositório
+
+- `manga_translator/`: motor, configurações, OCR, detecção, tradução e renderização.
+- `MangaStudioMain.py` e `MangaStudio_Data/`: interface gráfica MangaStudio.
+- `server/`: servidor HTTP e endpoints de tradução.
+- `front/`: código-fonte de uma interface web separada; consulte `front/README.md` para desenvolvimento.
+- `examples/`, `dict/` e `MangaStudio_Data/`: exemplos, dicionários e dados de configuração.
+- `test/`: testes automatizados.
+
+## Origem, licença e redistribuição
+
+O motor deste projeto deriva do [Manga Image Translator](https://github.com/zyddnys/manga-image-translator). A licença e os avisos de autoria aplicáveis estão no arquivo [`LICENSE`](LICENSE) e nos arquivos de origem. A manutenção desta distribuição por `arcadiaxofc` não altera a autoria de componentes preexistentes.
+
+O projeto está sob a licença **GNU GPL-3.0**. Ela exige que redistribuições cumpram seus termos — incluindo manter a licença e os avisos aplicáveis — e também permite redistribuir o software, inclusive comercialmente, sob essas condições. Consulte o texto completo da licença antes de redistribuir ou vender cópias.
+
+Este repositório é público. O GitHub disponibiliza automaticamente o código público para clonagem e pode gerar arquivos ZIP/TAR; um README ou arquivo no repositório não consegue bloquear esses downloads. Para restringir quem pode acessar ou baixar o código, é necessário tornar o repositório privado e controlar as permissões de acesso, o que também remove o acesso público.
