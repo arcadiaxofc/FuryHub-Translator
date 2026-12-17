@@ -1,26 +1,78 @@
-\\ Galtransl 格式术语表 (格式：源词[Tab/四个空格]目标词)  
-\\ Galtransl Format Glossary (Format: source term[Tab/Four spaces]target term)  
+\\ Galtransl Format Glossary
+\\ Format: source term[Tab/Four spaces]target term
 
-\\ 动漫类型  
-热血    Shounen  
-魔法少女	Magical Girl  
-校园	School Life  
-恋爱喜剧    Romantic Comedy  
+\\ Anime Genres
+熱血	Hot-blooded
+魔法少女	Magical Girl
+校园	School Life
+恋爱喜剧	Romantic Comedy
+异世界	Another World
+奇幻	Fantasy
+科幻	Science Fiction
+冒险	Adventure
+悬疑	Mystery
+恐怖	Horror
+日常	Daily Life
+动作	Action
+喜剧	Comedy
+剧情	Drama
 
-\\ 游戏术语  
-角色扮演	Role-Playing Game  
-视觉小说	Visual Novel  
-抽卡	Gacha  
-养成游戏	Simulation Game  
+\\ Game Terms
+角色扮演	Role-Playing Game
+视觉小说	Visual Novel
+抽卡	Gacha
+养成游戏	Simulation Game
+游戏攻略	Game Guide
+游戏开发	Game Development
+游戏角色	Game Character
+游戏剧情	Game Story
+支线任务	Side Quest
+主线任务	Main Quest
+隐藏结局	Secret Ending
+好感度	Affection Level
 
-\\ 场景设定  
-异世界	Isekai  
-学园都市	Academy City  
-未来世界	Future World  
-魔法王国	Magic Kingdom  
+\\ Settings and Locations
+异世界	Isekai
+学园都市	Academy City
+未来世界	Futuristic World
+魔法王国	Magic Kingdom
+魔法学院	Magic Academy
+冒险者公会	Adventurers Guild
+地下城	Dungeon
+王都	Royal Capital
+边境城市	Border City
+精灵之森	Elven Forest
+魔王城	Demon King's Castle
+平行世界	Parallel World
 
-\\ 角色关系  
-青梅竹马	Childhood Friend  
-后宫	Harem  
-双马尾	Twin-tails  
-制服	School Uniform  
+\\ Character Relationships and Appearance
+青梅竹马	Childhood Friend
+后宫	Harem
+双马尾	Twin-tails
+制服	School Uniform
+宿敌	Rival
+恋人	Lover
+未婚妻	Fiancée
+兄妹	Siblings
+姐弟	Older Sister and Younger Brother
+师徒	Master and Disciple
+主角	Protagonist
+女主角	Female Protagonist
+男主角	Male Protagonist
+傲娇	Tsundere
+病娇	Yandere
+天然呆	Airhead
+三无少女	Kuudere
+元气少女	Genki Girl
+
+\\ Common Anime Expressions
+学长	Senpai
+学姐	Senpai
+学弟	Kouhai
+学妹	Kouhai
+前辈	Senior
+后辈	Junior
+告白	Confession
+约会	Date
+初恋	First Love
+恋爱	Romance
