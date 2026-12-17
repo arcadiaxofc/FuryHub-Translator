@@ -1,32 +1,64 @@
-# 格式：源词[至少一个Tab/空格]目标词[至少一个Tab/空格][#注释 或 //注释]
-# Format: source term[at least one Tab/Space]target term[at least one Tab/Space][#comment or //comment]
+# Sakura Format Glossary
+# Format: source term[TAB]target term[TAB]#comment
 
-# Anime Character Type
-傲娇	Tsundere	# 表面冷漠内心温柔的角色  
-元气少女	Genki Girl	# 活力充沛、乐观开朗的女孩角色  
-天然呆	Dandere	# 安静内向但可爱的角色  
+# Main Characters
+安芸倫也	Tomoya Aki	# Male, protagonist, student
+倫也	Tomoya	# Male, given name
+安芸	Aki	# Family name
 
-# Anime Term  
-萌化	Moe-fication	# 使事物更可爱  
-燃	Burning/Hype	# 热血沸腾的场景  
-中二病	Chuunibyou	# 中二症候群  
+加藤恵	Megumi Kato	# Female, student, classmate of Tomoya
+恵	Megumi	# Female, given name
+加藤	Kato	# Family name
 
-# Character Names and Gender
-野比大雄	Nobita Nobi	# 男  
-源静香	Shizuka Minamoto	# 女  
-灰原哀	Ai Haibara	# 女  
-工藤新一	Shinichi Kudo	# 男  
-路飞	Luffy	# male  
-娜美	Nami	# female  
-鸣人	Naruto	# male    
-小樱	Sakura	# female    
+澤村・スペンサー・英梨々	Eriri Spencer Sawamura	# Female, student, doujinshi artist
+英梨々	Eriri	# Female, given name
+澤村	Sawamura	# Family name
+スペンサー	Spencer	# Name component
 
-# Regular Expression
-第([0-9]+)话	Episode $1	# 匹配集数  
-(男|女)主角	(Male|Female) Protagonist	# 主角类型  
-(轻小说|漫画|动画)	(Light Novel|Manga|Anime)	# 媒体类型  
+霞ヶ丘詩羽	Utaha Kasumigaoka	# Female, student, light novel author
+詩羽	Utaha	# Female, given name
+霞ヶ丘	Kasumigaoka	# Family name
 
-// ACG  
-同人志	Doujinshi	// 粉丝创作的作品  
-御宅族	Otaku	// 动漫爱好者  
-声优	Voice Actor	// 配音演员  
+氷堂美智留	Michiru Hyodo	# Female, Tomoya's cousin, musician
+美智留	Michiru	# Female, given name
+氷堂	Hyodo	# Family name
+
+波島出海	Izumi Hashima	# Female, doujinshi artist
+出海	Izumi	# Female, given name
+波島	Hashima	# Family name
+
+波島伊織	Iori Hashima	# Male, Izumi's older brother
+伊織	Iori	# Male, given name
+
+町田苑子	Sonoko Machida	# Female, editor
+苑子	Sonoko	# Female, given name
+町田	Machida	# Family name
+
+紅坂朱音	Akane Kosaka	# Female, game industry professional
+朱音	Akane	# Female, given name
+紅坂	Kosaka	# Family name
+
+# Anime and Manga Terms
+同人誌	Doujinshi	# Fan-created publications
+同人活動	Doujin Activities	# Independent fan activities
+サークル	Creative Circle	# Independent creative group
+声優	Voice Actor	# Voice performance professional
+シナリオ	Scenario	# Story or game script
+原作	Original Work	# Original source material
+作画	Artwork	# Drawing and illustration
+漫画	Manga	# Japanese comics
+アニメ	Anime	# Japanese animation
+ライトノベル	Light Novel	# Illustrated Japanese novel
+美少女ゲーム	Bishoujo Game	# Dating or character-focused game
+恋愛ゲーム	Romance Game	# Romance-focused game
+ゲーム制作	Game Development	# Video game production
+主人公	Protagonist	# Main character
+ヒロイン	Heroine	# Main female character
+幼馴染	Childhood Friend	# Character known since childhood
+先輩	Senpai	# Senior or upperclassman
+後輩	Kouhai	# Junior or underclassman
+
+# Regular Expressions
+第([0-9]+)話	Episode $1	# Episode numbering
+第([0-9]+)巻	Volume $1	# Manga or novel volume
+([0-9]+)ページ	$1 Pages	# Page count
